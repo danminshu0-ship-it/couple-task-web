@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>情侣任务积分系统</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+</head>
+<body>
+  <div class="bg-shape bg-shape-a"></div>
+  <div class="bg-shape bg-shape-b"></div>
+
+  <main class="app">
+    <header class="hero panel">
+      <h1>情侣任务积分系统</h1>
+      <p>免费网页版：发布任务 -> 提交 -> 审核 -> 积分 -> 兑换 + 留言交流</p>
+      <div id="connStatus" class="conn pending">等待连接</div>
+    </header>
+
+    <section id="joinPanel" class="panel join">
+      <h2>加入房间</h2>
+      <p class="muted">两个人输入同一个房间码，就会看到同一份数据。</p>
+      <div class="grid-2">
+        <label>
+          <span>房间码</span>
+          <input id="roomCodeInput" maxlength="24" placeholder="例如: love2026" />
+        </label>
+        <label>
+          <span>昵称</span>
+          <input id="nicknameInput" maxlength="16" placeholder="例如: 小明" />
+        </label>
+      </div>
+      <div class="row">
+        <button id="joinBtn" class="btn primary">加入房间</button>
+        <button id="leaveBtn" class="btn ghost">退出房间</button>
+      </div>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <section class="panel profile">
+        <div>
+          <h3 id="helloText">你好</h3>
+          <p id="roomText" class="muted">房间: -</p>
+        </div>
+        <div class="points-box">
+          <span class="muted">当前积分</span>
+          <strong id="pointsText">0</strong>
+        </div>
+      </section>
+
+      <section class="stats">
+        <article class="panel stat-card">
+          <div class="num" id="statPublished">0</div>
+          <div class="muted">我发布</div>
+        </article>
+        <article class="panel stat-card">
+          <div class="num" id="statPending">0</div>
+          <div class="muted">待我审核</div>
+        </article>
+        <article class="panel stat-card">
+          <div class="num" id="statDone">0</div>
+          <div class="muted">我完成</div>
+        </article>
+        <article class="panel stat-card">
+          <div class="num" id="statOrders">0</div>
+          <div class="muted">我兑换</div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2>发布任务</h2>
+        <form id="taskForm" class="task-form">
+          <input id="taskTitleInput" maxlength="50" placeholder="任务标题" required />
+          <input id="taskPointsInput" type="number" min="1" max="10000" value="10" required />
+          <textarea id="taskDescInput" maxlength="200" placeholder="任务描述（可选）"></textarea>
+          <button type="submit" class="btn primary">发布任务</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="row row-between">
+          <h2>任务列表</h2>
+          <button id="refreshBtn" class="btn ghost">刷新</button>
+        </div>
+        <div id="tasksList" class="list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="row row-between">
+          <h2>商城兑换</h2>
+          <button id="seedBtn" class="btn ghost">添加示例商品</button>
+        </div>
+        <div id="productsList" class="list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>留言交流</h2>
+        <form id="messageForm" class="msg-form">
+          <input id="messageInput" maxlength="120" placeholder="输入你想说的话..." required />
+          <button type="submit" class="btn primary">发送</button>
+        </form>
+        <div id="messagesList" class="messages"></div>
+      </section>
+
+      <section class="panel">
+        <h2>积分流水（我的）</h2>
+        <div id="ledgerList" class="list"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
